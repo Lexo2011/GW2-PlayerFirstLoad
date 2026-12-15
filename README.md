@@ -11,15 +11,16 @@ keep loading in after you are already in the map.
 ## What it does
 
 Before the loading screen disappears, the game waits for map models, map assets and every
-other character on the map, with timeouts of up to 60 seconds each. Once all of that is
+other character on the map, with timeouts of up to two minutes. Once all of that is
 done, it holds the loading screen for one more second while it places the camera.
 
 Player First Load:
 
-- shortens the waits for models, map assets and other characters to 150 ms by default
-  (the same as Fast Load);
-- cuts the final one-second camera wait to 50 ms;
-- leaves the wait for **your own character** alone, so you always load in with it.
+- shortens the waits for map models and map assets to 150 ms by default (the same as
+  Fast Load);
+- ends the wait for characters as soon as **your own** character is fully loaded, so the
+  camera follows you the moment the loading screen drops; other players load in after;
+- cuts the final one-second camera wait to 50 ms.
 
 Loading screens are not skipped entirely: the map still has to download, and the server
 still limits how quickly you can change maps.
@@ -44,14 +45,16 @@ Nexus checks this repository for new releases and offers updates automatically.
 
 ## Settings
 
-The first start creates `addons\PlayerFirstLoad\settings.ini`. Values are in milliseconds;
-reload the addon in Nexus after editing.
+The first start creates `addons\PlayerFirstLoad\settings.ini`. Times are in milliseconds.
+Changes apply a few seconds after you save the file.
 
 | Setting | Default | What it waits for |
 |---|---|---|
 | `Models` | 150 | Map models such as buildings and props |
 | `MapAssets` | 150 | Terrain and scenery |
-| `Characters` | 150 | Other characters. Starts only once your character exists. Raise to 500–1500 if your character sometimes appears late. |
+| `PlayerFirst` | 1 | 1: end the characters wait once your own character is fully loaded |
+| `CharactersMax` | 5000 | Longest wait for your character when `PlayerFirst=1` |
+| `Characters` | 150 | Fixed characters wait when `PlayerFirst=0`. The camera may lag behind your character for a moment. |
 | `ReadyWait` | 50 | Camera placement (game default 1000, minimum 1) |
 | `LogTimings` | 1 | Writes how long each loading stage took to the Nexus log |
 | `Enabled` | 1 | Set to 0 to turn the addon off |
