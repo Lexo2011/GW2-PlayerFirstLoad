@@ -55,6 +55,7 @@ Changes apply a few seconds after you save the file.
 | `MapAssets` | 150 | Terrain and scenery |
 | `PlayerFirst` | 1 | 1: end the characters wait once your own character and the world are ready |
 | `CharactersMax` | 15000 | Longest wait for your character when `PlayerFirst=1` |
+| `LowerModelLimit` | 1 | 1: Character Model Limit is Lowest during the loading screen, so your character loads first. Your own setting comes back as soon as your character has loaded; your saved options are not changed. |
 | `Characters` | 150 | Fixed characters wait when `PlayerFirst=0`. The camera may lag behind your character for a moment. |
 | `ReadyWait` | 50 | Camera placement (game default 1000, minimum 1) |
 | `LogTimings` | 1 | Writes how long each loading stage took to the Nexus log |
