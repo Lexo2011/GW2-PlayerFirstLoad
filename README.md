@@ -21,7 +21,14 @@ Player First Load:
 - ends the wait for characters as soon as **your own** character and the world around you
   are ready, so the camera follows you the moment the loading screen drops; other players
   load in after;
+- while your character loads, sets Character Model Limit to Lowest so other players do not
+  compete with it, and puts your own setting back the moment your character is ready (your
+  saved graphics options are not changed);
 - cuts the final one-second camera wait to 50 ms.
+
+In a test with about 60 players nearby, Fast Load dropped the loading screen after about
+2.5 s, but the character was still loading for several seconds after that (frozen camera and
+minimap). Player First Load dropped it after 3.5 to 4.5 s with the character ready to play.
 
 Loading screens are not skipped entirely: the map still has to download, and the server
 still limits how quickly you can change maps.
@@ -58,12 +65,12 @@ Changes apply a few seconds after you save the file.
 | `LowerModelLimit` | 1 | 1: Character Model Limit is Lowest during the loading screen, so your character loads first. Your own setting comes back as soon as your character has loaded; your saved options are not changed. |
 | `Characters` | 150 | Fixed characters wait when `PlayerFirst=0`. The camera may lag behind your character for a moment. |
 | `ReadyWait` | 50 | Camera placement (game default 1000, minimum 1) |
-| `LogTimings` | 1 | Writes how long each loading stage took to the Nexus log |
 | `Enabled` | 1 | Set to 0 to turn the addon off |
 
 ## Problems
 
-Open an [issue](../../issues) with the `PlayerFirstLoad` lines from the Nexus log.
+Open an [issue](../../issues) with any `PlayerFirstLoad` warnings from the Nexus log
+(`addons\Nexus\Nexus.log`).
 
 The source code is not public, following ArenaNet's request to other loading-screen addon
 authors.
