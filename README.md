@@ -18,8 +18,9 @@ Player First Load:
 
 - shortens the waits for map models and map assets to 150 ms by default (the same as
   Fast Load);
-- ends the wait for characters as soon as **your own** character is fully loaded, so the
-  camera follows you the moment the loading screen drops; other players load in after;
+- ends the wait for characters as soon as **your own** character and the world around you
+  are ready, so the camera follows you the moment the loading screen drops; other players
+  load in after;
 - cuts the final one-second camera wait to 50 ms.
 
 Loading screens are not skipped entirely: the map still has to download, and the server
@@ -52,7 +53,7 @@ Changes apply a few seconds after you save the file.
 |---|---|---|
 | `Models` | 150 | Map models such as buildings and props |
 | `MapAssets` | 150 | Terrain and scenery |
-| `PlayerFirst` | 1 | 1: end the characters wait once your own character is fully loaded |
+| `PlayerFirst` | 1 | 1: end the characters wait once your own character and the world are ready |
 | `CharactersMax` | 5000 | Longest wait for your character when `PlayerFirst=1` |
 | `Characters` | 150 | Fixed characters wait when `PlayerFirst=0`. The camera may lag behind your character for a moment. |
 | `ReadyWait` | 50 | Camera placement (game default 1000, minimum 1) |
