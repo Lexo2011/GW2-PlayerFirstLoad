@@ -26,7 +26,8 @@ still limits how quickly you can change maps.
 
 ## Limits
 
-- Does nothing on PvP and WvW maps, except Armistice Bastion and Obsidian Sanctum.
+- Does nothing on PvP and WvW maps, except the lounges Armistice Bastion and Mistlock
+  Sanctuary, and Obsidian Sanctum.
 - Does nothing while **Fast Load** is loaded, because both change the same timers.
   Use one or the other.
 - If a game update changes the loading code, the addon writes a message to the Nexus log
